@@ -1,0 +1,121 @@
+﻿scene,variant,threshold,iou,dice,boundary_f1,precision,recall,leakage_rate,elapsed_ms
+noisy_gray,Raw SRG,8,0.0069,0.0137,0.0,1.0,0.0069,0.0,2.01
+noisy_gray,Raw SRG,12,0.533,0.6953,0.158,1.0,0.533,0.0,13.45
+noisy_gray,Raw SRG,16,0.678,0.8081,0.1797,0.9999,0.6781,0.0001,15.33
+noisy_gray,Raw SRG,20,0.7853,0.8797,0.2019,0.9999,0.7853,0.0001,16.49
+noisy_gray,Raw SRG,26,0.8851,0.9391,0.246,0.9998,0.8852,0.0002,17.23
+noisy_gray,Raw SRG,32,0.9343,0.9661,0.2962,0.9984,0.9357,0.0016,16.57
+noisy_gray,Raw SRG,40,0.9476,0.9731,0.3536,0.9847,0.9618,0.0153,17.35
+noisy_gray,Raw SRG,50,0.437,0.6082,0.1019,0.4435,0.9678,0.5565,40.94
+noisy_gray,Raw SRG,65,0.405,0.5765,0.158,0.4102,0.9692,0.5898,41.72
+noisy_gray,Raw SRG,80,0.1362,0.2397,0.0314,0.1367,0.9712,0.8633,123.28
+noisy_gray,Denoise (median),8,0.861,0.9253,0.2873,1.0,0.861,0.0,16.27
+noisy_gray,Denoise (median),12,0.96,0.9796,0.8051,1.0,0.96,0.0,17.68
+noisy_gray,Denoise (median),16,0.9792,0.9895,0.9902,1.0,0.9792,0.0,17.25
+noisy_gray,Denoise (median),20,0.9864,0.9932,1.0,1.0,0.9864,0.0,17.2
+noisy_gray,Denoise (median),26,0.9935,0.9967,1.0,0.9997,0.9937,0.0003,17.96
+noisy_gray,Denoise (median),32,0.9938,0.9969,1.0,0.997,0.9968,0.003,19.43
+noisy_gray,Denoise (median),40,0.9896,0.9948,0.9534,0.9909,0.9987,0.0091,17.98
+noisy_gray,Denoise (median),50,0.4087,0.5802,0.4864,0.4089,0.9988,0.5911,40.77
+noisy_gray,Denoise (median),65,0.4051,0.5766,0.5041,0.4052,0.9993,0.5948,41.29
+noisy_gray,Denoise (median),80,0.1316,0.2326,0.0,0.1316,1.0,0.8684,126.22
+noisy_gray,Denoise + Edge (Hard),8,0.8559,0.9224,0.2769,1.0,0.8559,0.0,19.95
+noisy_gray,Denoise + Edge (Hard),12,0.9494,0.9741,0.7916,1.0,0.9494,0.0,20.24
+noisy_gray,Denoise + Edge (Hard),16,0.9603,0.9797,0.9785,1.0,0.9603,0.0,20.41
+noisy_gray,Denoise + Edge (Hard),20,0.9617,0.9805,0.9884,1.0,0.9617,0.0,19.03
+noisy_gray,Denoise + Edge (Hard),26,0.9622,0.9807,0.99,1.0,0.9622,0.0,22.56
+noisy_gray,Denoise + Edge (Hard),32,0.9616,0.9804,0.9903,0.9992,0.9624,0.0008,22.8
+noisy_gray,Denoise + Edge (Hard),40,0.9583,0.9787,0.9752,0.9956,0.9624,0.0044,20.08
+noisy_gray,Denoise + Edge (Hard),50,0.401,0.5725,0.5424,0.4074,0.9624,0.5926,43.87
+noisy_gray,Denoise + Edge (Hard),65,0.4003,0.5717,0.5772,0.4066,0.9624,0.5934,42.35
+noisy_gray,Denoise + Edge (Hard),80,0.4002,0.5716,0.5765,0.4066,0.9624,0.5934,42.79
+noisy_gray,Denoise + Edge (Terminal),8,0.8721,0.9317,0.3051,1.0,0.8721,0.0,18.08
+noisy_gray,Denoise + Edge (Terminal),12,0.9666,0.983,0.8411,1.0,0.9666,0.0,17.89
+noisy_gray,Denoise + Edge (Terminal),16,0.9828,0.9913,0.9902,1.0,0.9828,0.0,18.09
+noisy_gray,Denoise + Edge (Terminal),20,0.9892,0.9946,1.0,0.9997,0.9895,0.0003,17.84
+noisy_gray,Denoise + Edge (Terminal),26,0.9935,0.9968,1.0,0.9979,0.9956,0.0021,18.16
+noisy_gray,Denoise + Edge (Terminal),32,0.9926,0.9963,0.9843,0.9948,0.9978,0.0052,18.59
+noisy_gray,Denoise + Edge (Terminal),40,0.4144,0.586,0.4018,0.4146,0.9987,0.5854,42.03
+noisy_gray,Denoise + Edge (Terminal),50,0.4077,0.5792,0.5065,0.4079,0.9987,0.5921,42.71
+noisy_gray,Denoise + Edge (Terminal),65,0.4069,0.5784,0.5045,0.407,0.9991,0.593,43.5
+noisy_gray,Denoise + Edge (Terminal),80,0.4065,0.578,0.5045,0.4066,0.9993,0.5934,42.05
+color_leakage,Raw SRG,8,0.4636,0.6335,0.1186,1.0,0.4636,0.0,120.65
+color_leakage,Raw SRG,12,0.8295,0.9068,0.2093,1.0,0.8295,0.0,36.72
+color_leakage,Raw SRG,16,0.9588,0.979,0.4833,1.0,0.9588,0.0,34.26
+color_leakage,Raw SRG,20,0.9891,0.9945,0.8053,1.0,0.9891,0.0,35.09
+color_leakage,Raw SRG,26,0.995,0.9975,0.9985,1.0,0.995,0.0,32.1
+color_leakage,Raw SRG,32,0.995,0.9975,0.9985,1.0,0.995,0.0,38.25
+color_leakage,Raw SRG,40,0.9954,0.9977,1.0,0.9999,0.9955,0.0001,35.22
+color_leakage,Raw SRG,50,0.3265,0.4923,0.5173,0.3266,0.9992,0.6734,96.61
+color_leakage,Raw SRG,65,0.3258,0.4914,0.5061,0.3258,1.0,0.6742,97.22
+color_leakage,Raw SRG,80,0.1033,0.1872,0.0,0.1033,1.0,0.8967,287.44
+color_leakage,Denoise (bilateral),8,0.8288,0.9064,0.4812,1.0,0.8288,0.0,30.07
+color_leakage,Denoise (bilateral),12,0.9722,0.9859,0.795,1.0,0.9722,0.0,35.36
+color_leakage,Denoise (bilateral),16,0.9944,0.9972,0.9985,1.0,0.9944,0.0,38.43
+color_leakage,Denoise (bilateral),20,0.995,0.9975,0.9985,1.0,0.995,0.0,35.56
+color_leakage,Denoise (bilateral),26,0.995,0.9975,0.9985,1.0,0.995,0.0,36.5
+color_leakage,Denoise (bilateral),32,0.995,0.9975,0.9985,1.0,0.995,0.0,36.04
+color_leakage,Denoise (bilateral),40,0.9953,0.9976,0.9985,0.9999,0.9954,0.0001,36.37
+color_leakage,Denoise (bilateral),50,0.3262,0.492,0.4982,0.3262,1.0,0.6738,103.03
+color_leakage,Denoise (bilateral),65,0.3258,0.4915,0.5066,0.3258,1.0,0.6742,115.9
+color_leakage,Denoise (bilateral),80,0.1031,0.1869,0.0,0.1031,1.0,0.8969,296.86
+color_leakage,Denoise + Edge (Hard),8,0.7837,0.8787,0.3847,1.0,0.7837,0.0,31.44
+color_leakage,Denoise + Edge (Hard),12,0.9105,0.9531,0.6141,1.0,0.9105,0.0,33.02
+color_leakage,Denoise + Edge (Hard),16,0.9216,0.9592,0.7687,1.0,0.9216,0.0,33.05
+color_leakage,Denoise + Edge (Hard),20,0.9216,0.9592,0.7687,1.0,0.9216,0.0,32.52
+color_leakage,Denoise + Edge (Hard),26,0.9216,0.9592,0.7687,1.0,0.9216,0.0,33.42
+color_leakage,Denoise + Edge (Hard),32,0.9216,0.9592,0.7687,1.0,0.9216,0.0,33.58
+color_leakage,Denoise + Edge (Hard),40,0.9216,0.9592,0.7687,1.0,0.9216,0.0,34.92
+color_leakage,Denoise + Edge (Hard),50,0.9216,0.9592,0.7687,1.0,0.9216,0.0,34.43
+color_leakage,Denoise + Edge (Hard),65,0.9216,0.9592,0.7687,1.0,0.9216,0.0,33.77
+color_leakage,Denoise + Edge (Hard),80,0.9216,0.9592,0.7687,1.0,0.9216,0.0,34.13
+color_leakage,Denoise + Edge (Terminal),8,0.9226,0.9597,0.5236,1.0,0.9226,0.0,35.4
+color_leakage,Denoise + Edge (Terminal),12,0.958,0.9786,0.8862,1.0,0.958,0.0,34.14
+color_leakage,Denoise + Edge (Terminal),16,0.9636,0.9815,0.9387,1.0,0.9636,0.0,34.18
+color_leakage,Denoise + Edge (Terminal),20,0.9636,0.9815,0.9387,1.0,0.9636,0.0,36.07
+color_leakage,Denoise + Edge (Terminal),26,0.9636,0.9815,0.9387,1.0,0.9636,0.0,34.45
+color_leakage,Denoise + Edge (Terminal),32,0.9636,0.9815,0.9387,1.0,0.9636,0.0,36.21
+color_leakage,Denoise + Edge (Terminal),40,0.9636,0.9815,0.9387,1.0,0.9636,0.0,36.74
+color_leakage,Denoise + Edge (Terminal),50,0.9636,0.9815,0.9387,1.0,0.9636,0.0,34.42
+color_leakage,Denoise + Edge (Terminal),65,0.9636,0.9815,0.9387,1.0,0.9636,0.0,33.86
+color_leakage,Denoise + Edge (Terminal),80,0.9636,0.9815,0.9387,1.0,0.9636,0.0,35.9
+gradient_light,Raw SRG,8,0.1892,0.3182,0.0655,1.0,0.1892,0.0,23.4
+gradient_light,Raw SRG,12,0.357,0.5261,0.0822,1.0,0.357,0.0,32.1
+gradient_light,Raw SRG,16,0.5075,0.6733,0.1053,1.0,0.5075,0.0,40.08
+gradient_light,Raw SRG,20,0.6464,0.7852,0.1337,1.0,0.6464,0.0,48.36
+gradient_light,Raw SRG,26,0.8246,0.9039,0.2133,1.0,0.8246,0.0,61.02
+gradient_light,Raw SRG,32,0.9447,0.9716,0.4158,1.0,0.9447,0.0,66.4
+gradient_light,Raw SRG,40,0.9947,0.9974,0.8228,1.0,0.9947,0.0,65.01
+gradient_light,Raw SRG,50,1.0,1.0,1.0,1.0,1.0,0.0,62.58
+gradient_light,Raw SRG,65,1.0,1.0,1.0,1.0,1.0,0.0,62.21
+gradient_light,Raw SRG,80,1.0,1.0,1.0,1.0,1.0,0.0,61.38
+gradient_light,Denoise (bilateral),8,0.28,0.4375,0.1377,1.0,0.28,0.0,21.34
+gradient_light,Denoise (bilateral),12,0.4348,0.6061,0.1842,1.0,0.4348,0.0,30.72
+gradient_light,Denoise (bilateral),16,0.5658,0.7227,0.2423,1.0,0.5658,0.0,37.51
+gradient_light,Denoise (bilateral),20,0.6939,0.8193,0.3375,1.0,0.6939,0.0,43.49
+gradient_light,Denoise (bilateral),26,0.8619,0.9259,0.4883,1.0,0.8619,0.0,52.86
+gradient_light,Denoise (bilateral),32,0.9792,0.9895,0.8163,1.0,0.9792,0.0,60.57
+gradient_light,Denoise (bilateral),40,0.9999,0.9999,1.0,1.0,0.9999,0.0,63.71
+gradient_light,Denoise (bilateral),50,1.0,1.0,1.0,1.0,1.0,0.0,61.71
+gradient_light,Denoise (bilateral),65,1.0,1.0,1.0,1.0,1.0,0.0,62.71
+gradient_light,Denoise (bilateral),80,1.0,1.0,1.0,1.0,1.0,0.0,61.52
+gradient_light,Denoise + Edge (Hard),8,0.2752,0.4316,0.1269,1.0,0.2752,0.0,22.8
+gradient_light,Denoise + Edge (Hard),12,0.4277,0.5991,0.1741,1.0,0.4277,0.0,32.32
+gradient_light,Denoise + Edge (Hard),16,0.5559,0.7146,0.2325,1.0,0.5559,0.0,38.45
+gradient_light,Denoise + Edge (Hard),20,0.6811,0.8103,0.3291,1.0,0.6811,0.0,45.86
+gradient_light,Denoise + Edge (Hard),26,0.8441,0.9155,0.4705,1.0,0.8441,0.0,54.88
+gradient_light,Denoise + Edge (Hard),32,0.9528,0.9758,0.8022,1.0,0.9528,0.0,60.76
+gradient_light,Denoise + Edge (Hard),40,0.9686,0.9841,0.9967,1.0,0.9686,0.0,59.61
+gradient_light,Denoise + Edge (Hard),50,0.9686,0.9841,0.9967,1.0,0.9686,0.0,61.64
+gradient_light,Denoise + Edge (Hard),65,0.9686,0.9841,0.9967,1.0,0.9686,0.0,64.11
+gradient_light,Denoise + Edge (Hard),80,0.9686,0.9841,0.9967,1.0,0.9686,0.0,60.17
+gradient_light,Denoise + Edge (Terminal),8,0.3285,0.4946,0.1412,1.0,0.3285,0.0,27.92
+gradient_light,Denoise + Edge (Terminal),12,0.4455,0.6164,0.1908,1.0,0.4455,0.0,34.02
+gradient_light,Denoise + Edge (Terminal),16,0.6164,0.7626,0.253,1.0,0.6164,0.0,42.64
+gradient_light,Denoise + Edge (Terminal),20,0.7007,0.824,0.3288,1.0,0.7007,0.0,46.07
+gradient_light,Denoise + Edge (Terminal),26,0.8882,0.9408,0.5235,1.0,0.8882,0.0,57.58
+gradient_light,Denoise + Edge (Terminal),32,0.9719,0.9858,0.8031,1.0,0.9719,0.0,58.97
+gradient_light,Denoise + Edge (Terminal),40,0.9998,0.9999,1.0,1.0,0.9998,0.0,60.76
+gradient_light,Denoise + Edge (Terminal),50,0.9999,1.0,1.0,1.0,0.9999,0.0,64.26
+gradient_light,Denoise + Edge (Terminal),65,0.9999,1.0,1.0,1.0,0.9999,0.0,63.48
+gradient_light,Denoise + Edge (Terminal),80,0.9999,1.0,1.0,1.0,0.9999,0.0,59.26

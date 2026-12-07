@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vision Studio — Phát Triển Vùng Từ Điểm Hạt Giống</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="tech-grid"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <!-- UNIFIED STUDIO HEADER (BRAND + 3 TABS + ACTIONS) -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="9" opacity="0.35"/>
+          <path d="M12 3a9 9 0 0 1 9 9" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="3.2" fill="currentColor"/>
+        </svg>
+      </div>
+      <div>
+        <h1>VISION STUDIO</h1>
+        <p>Phát triển vùng &bull; Lọc nhiễu &bull; Kiểm soát biên</p>
+      </div>
+    </div>
+
+    <!-- 3 WORKSPACE TABS IN HEADER -->
+    <nav class="tab-bar">
+      <button class="tab-pill active" data-tab="tabVisual">Phân đoạn ảnh</button>
+      <button class="tab-pill" data-tab="tabAnalytics">Khảo sát &amp; Biểu đồ</button>
+      <button class="tab-pill" data-tab="tabGallery">Thư viện Báo cáo</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button id="btnBrushToggle" class="btn btn-icon-pill" title="Bật Cọ vẽ Seed: giữ chuột quệt 1 nét để rải hạt giống tự động">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+        <span>Cọ vẽ</span>
+      </button>
+      <button id="btnLoupeToggle" class="btn btn-icon-pill active-tool" title="Bật/Tắt kính lúp soi pixel 4×">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+        <span>Kính lúp</span>
+      </button>
+      <button id="btnZenMode" class="btn btn-icon-pill" title="Chế độ Trình chiếu toàn màn hình (ẩn thanh công cụ)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        <span id="zenLabel">Trình chiếu</span>
+      </button>
+      <button id="btnTheme" class="btn btn-icon-pill" title="Đổi giao diện Sáng / Tối">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2"/></svg>
+        <span id="themeLabel">Sáng</span>
+      </button>
+      <button id="btnReset" class="btn btn-icon-pill" title="Đặt lại thông số mặc định">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button id="btnOpenTop" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Mở ảnh</span>
+      </button>
+      <button id="btnPosterTop" class="btn btn-violet" title="Xuất 1 tấm ảnh Poster 4 bước + Thông số cho Slide/Word">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/></svg>
+        <span>Xuất Poster</span>
+      </button>
+      <button id="btnSurveyTop" class="btn btn-indigo" title="Chạy khảo sát ngưỡng T & vẽ biểu đồ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>
+        <span>Khảo sát</span>
+      </button>
+      <button id="btnSaveTop" class="btn btn-emerald">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+        <span>Lưu ảnh</span>
+      </button>
+    </div>
+  </header>
+
+  <input type="file" id="fileInput" accept="image/*" hidden />
+
+  <!-- MAIN SHELL -->
+  <div class="shell">
+    <!-- PRO ICON RAIL (PHOTOSHOP / RUNWAY STYLE) -->
+    <nav class="icon-rail" aria-label="Công cụ nhanh">
+      <button class="rail-btn active" data-rail-tab="tabVisual" title="Phân đoạn trực quan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+      </button>
+      <button class="rail-btn" data-rail-tab="tabAnalytics" title="Khảo sát & Biểu đồ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>
+      </button>
+      <button class="rail-btn" data-rail-tab="tabGallery" title="Thư viện Báo cáo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      </button>
+      <div class="rail-sep"></div>
+      <button class="rail-btn" id="railOpen" title="Mở ảnh từ máy (Ctrl+O)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      </button>
+      <button class="rail-btn" id="railWave" title="Xem hiệu ứng sóng loang BFS">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+      </button>
+      <button class="rail-btn" id="railSave" title="Lưu kết quả (.png)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+      </button>
+    </nav>
+
+    <!-- CLEAN UNIFIED SIDEBAR -->
+    <aside class="sidebar">
+      <!-- Section 1 -->
+      <section class="card">
+        <div class="card-header" data-toggle="c1">
+          <span class="step-num s-blue">01</span>
+          <h2>Nguồn ảnh &amp; Hạt giống</h2>
+          <span class="chev">▼</span>
+        </div>
+        <div class="card-body" id="c1">
+          <div class="seg-group seg-3" id="thumbStrip">
+            <button class="seg-btn active thumb-card" data-scene="color_leakage">Chống tràn</button>
+            <button class="seg-btn thumb-card" data-scene="noisy_gray">Nhiễu xám</button>
+            <button class="seg-btn thumb-card" data-scene="gradient_light">Ánh sáng</button>
+          </div>
+
+          <div class="btn-grid-2">
+            <button id="btnOpenSide" class="btn btn-primary btn-sm">Chọn ảnh...</button>
+            <button id="btnSaveSide" class="btn btn-emerald btn-sm">Lưu kết quả</button>
+            <button id="btnSingleSeed" class="btn btn-neutral btn-sm">1 Seed Tâm</button>
+            <button id="btnMultiSeed" class="btn btn-neutral btn-sm">Đa Seed (3)</button>
+            <button id="btnUndo" class="btn btn-neutral btn-sm">Hoàn tác</button>
+            <button id="btnClear" class="btn btn-danger btn-sm">Xóa hết</button>
+          </div>
+
+          <select id="seedPresetSelect" class="select" title="Kịch bản vị trí hạt giống mẫu"></select>
+
+          <div class="swatch-row">
+            <div class="swatch-item">
+              <span class="swatch-box" id="swatchSeed"></span>
+              <div class="swatch-meta"><small>Hạt giống</small><strong id="swatchSeedTxt">--</strong></div>
+            </div>
+            <div class="swatch-item">
+              <span class="swatch-box" id="swatchMean"></span>
+              <div class="swatch-meta"><small>TB vùng</small><strong id="swatchMeanTxt">--</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2 -->
+      <section class="card">
+        <div class="card-header" data-toggle="c2">
+          <span class="step-num s-indigo">02</span>
+          <h2>Hệ màu &amp; Lọc nhiễu</h2>
+          <span class="chev">▼</span>
+        </div>
+        <div class="card-body" id="c2">
+          <div class="seg-group seg-4" id="csGroup" title="LAB: chuẩn mắt người • RGB: Đỏ-Lục-Lam • HSV: sắc độ • GRAY: mức xám">
+            <button class="seg-btn active" data-val="lab">LAB</button>
+            <button class="seg-btn" data-val="rgb">RGB</button>
+            <button class="seg-btn" data-val="hsv">HSV</button>
+            <button class="seg-btn" data-val="gray">GRAY</button>
+          </div>
+
+          <div class="seg-group seg-4" id="denoiseGroup" title="NONE: không lọc • GAUSSIAN: mịn đều • MEDIAN: trị muối tiêu • BILATERAL: giữ nét biên">
+            <button class="seg-btn" data-val="none">NONE</button>
+            <button class="seg-btn" data-val="gaussian">GAUSS</button>
+            <button class="seg-btn" data-val="median">MEDIAN</button>
+            <button class="seg-btn active" data-val="bilateral">BILAT</button>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <label for="slKernel">Nhân lọc (Kernel)</label>
+              <span class="badge" id="valKernel">5 × 5</span>
+            </div>
+            <input type="range" id="slKernel" min="3" max="11" step="2" value="5" />
+          </div>
+
+          <div class="hist-box">
+            <div class="hist-head">
+              <span>Biểu đồ Histogram (0 → 255)</span>
+              <span class="hist-sub" id="histSub">T = ±26</span>
+            </div>
+            <canvas id="histCanvas" width="300" height="112"></canvas>
+            <div class="hist-axis"><span>0 (Tối)</span><span>128</span><span>255 (Sáng)</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3 -->
+      <section class="card">
+        <div class="card-header" data-toggle="c3">
+          <span class="step-num s-cyan">03</span>
+          <h2>Phát triển vùng (SRG)</h2>
+          <span class="chev">▼</span>
+        </div>
+        <div class="card-body" id="c3">
+          <div class="slider-block">
+            <div class="slider-top">
+              <label for="slThresh">Ngưỡng tương đồng (T)</label>
+              <div class="slider-right">
+                <button id="btnAutoT" class="pill-mini" title="Tự động ước lượng ngưỡng T phù hợp">✦ Gợi ý</button>
+                <span class="badge" id="valThresh">26.0</span>
+              </div>
+            </div>
+            <input type="range" id="slThresh" min="2" max="100" step="0.5" value="26" />
+          </div>
+
+          <div class="seg-group seg-3" id="refGroup" title="TB Động: thích nghi sáng/tối • Chống trôi: giữ tông gốc • Cố định: so điểm đầu">
+            <button class="seg-btn active" data-val="dynamic_mean">TB Động</button>
+            <button class="seg-btn" data-val="drift_limited">Chống trôi</button>
+            <button class="seg-btn" data-val="fixed_seed">Cố định</button>
+          </div>
+
+          <div class="inline-field">
+            <span class="field-label">Lân cận</span>
+            <div class="seg-group seg-2" id="connGroup" style="width: 164px">
+              <button class="seg-btn" data-val="4">4 hướng</button>
+              <button class="seg-btn active" data-val="8">8 hướng</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4 -->
+      <section class="card">
+        <div class="card-header" data-toggle="c4">
+          <span class="step-num s-violet">04</span>
+          <h2>Kiểm soát biên</h2>
+          <span class="chev">▼</span>
+        </div>
+        <div class="card-body" id="c4">
+          <select id="edgeSelect" class="select" title="Tạo hàng rào đường biên chặn tràn vùng">
+            <option value="combined">Kết hợp (Canny + Sobel)</option>
+            <option value="canny">Biên Canny</option>
+            <option value="sobel">Biên Sobel (Gradient)</option>
+            <option value="none">Tắt kiểm soát biên</option>
+          </select>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <label for="slSobel">Ngưỡng biên Sobel</label>
+              <span class="badge" id="valSobel">24.0</span>
+            </div>
+            <input type="range" id="slSobel" min="5" max="80" step="1" value="24" />
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <label for="slDilate">Giãn biên (Dilation)</label>
+              <span class="badge" id="valDilate">0 px</span>
+            </div>
+            <input type="range" id="slDilate" min="0" max="2" step="1" value="0" />
+          </div>
+
+          <label class="switch-row">
+            <span>Gộp viền biên (Ôm sát)</span>
+            <input type="checkbox" id="chkTerminal" checked />
+            <span class="switch-pill"></span>
+          </label>
+          <label class="switch-row">
+            <span>Hiện đường biên (tím)</span>
+            <input type="checkbox" id="chkShowEdge" />
+            <span class="switch-pill"></span>
+          </label>
+          <label class="switch-row">
+            <span>Lấp lỗ hổng (Morph Close)</span>
+            <input type="checkbox" id="chkPost" />
+            <span class="switch-pill"></span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Section 5 -->
+      <section class="card">
+        <div class="card-header" data-toggle="c5">
+          <span class="step-num s-emerald">05</span>
+          <h2>Cấu hình nhanh &amp; Phủ màu</h2>
+          <span class="chev">▼</span>
+        </div>
+        <div class="card-body" id="c5">
+          <div class="btn-grid-2">
+            <button class="btn btn-sky btn-sm preset-btn" data-preset="balanced">Cân bằng</button>
+            <button class="btn btn-violet btn-sm preset-btn" data-preset="strict_edge">Chống tràn</button>
+            <button class="btn btn-amber btn-sm preset-btn" data-preset="heavy_noise">Khử nhiễu</button>
+            <button class="btn btn-neutral btn-sm preset-btn" data-preset="raw">Không biên</button>
+          </div>
+
+          <div class="inline-field">
+            <label for="overlaySelect" class="field-label">Màu phủ</label>
+            <select id="overlaySelect" class="select select-sm">
+              <option value="cyan">Xanh ngọc</option>
+              <option value="coral">Đỏ cam</option>
+              <option value="gold">Vàng sáng</option>
+              <option value="violet">Tím neon</option>
+            </select>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-top">
+              <label for="slAlpha">Độ đậm (Alpha)</label>
+              <span class="badge" id="valAlpha">40%</span>
+            </div>
+            <input type="range" id="slAlpha" min="15" max="80" step="1" value="40" />
+          </div>
+
+          <button id="btnSweepPopup" class="btn btn-neutral btn-sm btn-full">So sánh 4 mốc ngưỡng T</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- WORKSPACE -->
+    <main class="workspace">
+      <!-- TAB 1: VISUAL -->
+      <section id="tabVisual" class="tab-panel active">
+        <!-- COMPACT SINGLE-ROW METRICS + PIPELINE -->
+        <div class="compact-metrics-bar">
+          <div class="metric-pill">
+            <span class="m-dot d-blue"></span>
+            <span class="m-lbl">Hạt giống</span>
+            <strong id="kpiSeeds">—</strong>
+            <small id="kpiSeedsSub"></small>
+            <div class="kpi-meter-mini"><div class="kpi-meter-fill m-blue" id="barSeeds" style="width:30%"></div></div>
+          </div>
+
+          <div class="metric-pill">
+            <span class="m-dot d-cyan"></span>
+            <span class="m-lbl">Diện tích</span>
+            <strong id="kpiArea">—</strong>
+            <small id="kpiAreaSub"></small>
+            <div class="kpi-meter-mini"><div class="kpi-meter-fill m-cyan" id="barArea" style="width:0%"></div></div>
+          </div>
+
+          <div class="metric-pill">
+            <span class="m-dot d-violet"></span>
+            <span class="m-lbl">Tốc độ</span>
+            <strong id="kpiTime">—</strong>
+            <div class="kpi-meter-mini"><div class="kpi-meter-fill m-violet" id="barTime" style="width:45%"></div></div>
+          </div>
+
+          <div class="metric-pill">
+            <span class="m-dot d-emerald"></span>
+            <span class="m-lbl">IoU / Dice</span>
+            <strong id="kpiIou">—</strong>
+            <small id="kpiIouSub"></small>
+            <div class="kpi-meter-mini"><div class="kpi-meter-fill m-emerald" id="barIou" style="width:0%"></div></div>
+          </div>
+
+          <div class="metric-pill">
+            <span class="m-dot d-amber"></span>
+            <span class="m-lbl">Tràn / BF1</span>
+            <strong id="kpiLeak">—</strong>
+            <small id="kpiLeakSub"></small>
+            <div class="kpi-meter-mini"><div class="kpi-meter-fill m-amber" id="barLeak" style="width:0%"></div></div>
+          </div>
+
+          <div class="pipeline-mini" title="Luồng thuật toán đang chạy">
+            <span id="pfDenoise">BILATERAL</span> &rarr;
+            <span id="pfSpace">CIE LAB</span> &rarr;
+            <span id="pfEdge">COMBINED</span> &rarr;
+            <b id="pfGrow">T=26.0</b>
+          </div>
+        </div>
+
+        <!-- VIEW MODE BAR -->
+        <div class="view-bar">
+          <button class="view-pill active" data-view="overlay">Phủ màu</button>
+          <button class="view-pill view-pill-accent" data-view="quad_pipeline">✦ Lưới 4 bước (2×2)</button>
+          <button class="view-pill" data-view="cutout_checker">Nền Caro</button>
+          <button class="view-pill" data-view="cutout">Nền đen</button>
+          <button class="view-pill" data-view="cutout_white">Nền trắng</button>
+          <button class="view-pill" data-view="mask">Mặt nạ</button>
+          <button class="view-pill" data-view="compare_edge">So sánh Biên</button>
+          <button class="view-pill" data-view="gradient">Gradient</button>
+          <button class="view-pill" data-view="denoised">Ảnh sau lọc</button>
+          <label class="split-toggle" title="Kéo thanh chia đôi để so sánh Trước / Sau">
+            <input type="checkbox" id="chkSplit" />
+            <span>Kéo Trước/Sau</span>
+          </label>
+        </div>
+
+        <!-- SPACIOUS HERO IMAGE STAGE -->
+        <div class="stage-grid" id="stageGrid">
+          <div class="stage-card" id="leftCard">
+            <div class="stage-head">
+              <span id="leftTitle">Ảnh đầu vào</span>
+              <span class="hint-chip">Trái: + Hạt giống &bull; Phải: Đặt lại 1 điểm &bull; Kéo: Di chuyển</span>
+            </div>
+            <div class="stage-body" id="leftStage">
+              <div class="hud-corner hud-tl"></div><div class="hud-corner hud-tr"></div>
+              <div class="hud-corner hud-bl"></div><div class="hud-corner hud-br"></div>
+              <span class="stage-hud-tag">INPUT &bull; SEED</span>
+              <img id="imgLeft" alt="Ảnh đầu vào" draggable="false" />
+              <canvas id="brushOverlay" class="brush-overlay"></canvas>
+              <div class="pixel-loupe" id="pixelLoupe">
+                <canvas id="loupeCanvas" width="116" height="116"></canvas>
+                <div class="loupe-crosshair"></div>
+                <div class="loupe-Tag" id="loupeTag">#000000</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-card" id="rightCard">
+            <div class="stage-head">
+              <span id="rightTitle">Kết quả phân đoạn</span>
+              <div class="stage-head-right">
+                <button id="btnExpandRight" class="mini-expand-btn" title="Phóng rộng khung kết quả">⛶ Phóng rộng</button>
+                <span class="hint-chip" id="rightBadge">Phủ màu lên ảnh gốc</span>
+              </div>
+            </div>
+            <div class="stage-body" id="rightStage">
+              <div class="hud-corner hud-tl"></div><div class="hud-corner hud-tr"></div>
+              <div class="hud-corner hud-bl"></div><div class="hud-corner hud-br"></div>
+              <span class="stage-hud-tag stage-hud-live"><i class="live-pulse"></i> OUTPUT &bull; LIVE</span>
+              <div class="scanline-bar" id="scanlineBar"></div>
+              <div class="split-container" id="splitContainer">
+                <img id="imgRaw" class="split-raw" alt="Ảnh gốc" draggable="false" />
+                <img id="imgRight" class="split-res" alt="Kết quả phân đoạn" draggable="false" />
+                <div class="split-divider" id="splitDivider">
+                  <div class="split-handle">&harr;</div>
+                </div>
+              </div>
+
+              <div class="floating-toolbar">
+                <button id="btnZoomOut" class="ft-btn" title="Thu nhỏ (-)">&minus;</button>
+                <button id="btnZoomReset" class="ft-btn ft-zoom-val" title="Về 100%">100%</button>
+                <button id="btnZoomIn" class="ft-btn" title="Phóng to (+)">+</button>
+                <span class="ft-sep"></span>
+                <button id="btnPlayWave" class="ft-btn ft-play" title="Xem hiệu ứng sóng loang BFS">▶ Xem loang</button>
+                <select id="waveSpeed" class="ft-speed" title="Chỉnh tốc độ loang chậm / vừa / nhanh">
+                  <option value="220">0.5× Chậm</option>
+                  <option value="95" selected>1× Vừa</option>
+                  <option value="40">2× Nhanh</option>
+                </select>
+                <span class="ft-sep"></span>
+                <button id="btnFloatSave" class="ft-btn" title="Tải ảnh kết quả">⬇ Lưu</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="status-bar">
+          <div class="status-left">
+            <span class="live-pixel-dot" id="hoverSwatch"></span>
+            <span id="hoverInfo">Di chuột lên ảnh gốc để soi kính lúp 4× &bull; Kéo thả file ảnh vào khung trái để mở nhanh.</span>
+          </div>
+          <span class="legend-inline">
+            <b style="color:#ef4444">● Đỏ</b>: Hạt giống &nbsp; <b style="color:#38bdf8">■ Vùng phủ</b>: Kết quả &nbsp; <b style="color:#4ade80">▬ Xanh lá</b>: Chuẩn (GT) &nbsp; <b style="color:#e879f9">▬ Tím</b>: Biên
+          </span>
+        </footer>
+      </section>
+
+      <!-- TAB 2: ANALYTICS -->
+      <section id="tabAnalytics" class="tab-panel">
+        <div class="analytics-toolbar">
+          <button id="btnRunThreshSurvey" class="btn btn-indigo">1. Khảo sát Ngưỡng T (8→80)</button>
+          <button id="btnRunSeedSurvey" class="btn btn-sky">2. Khảo sát Vị trí hạt giống</button>
+          <div class="toolbar-spacer"></div>
+          <label class="field-inline" for="chartMetricSelect">Chỉ số:</label>
+          <select id="chartMetricSelect" class="select select-mid">
+            <option value="auto">Tự động (IoU nếu có GT, ngược lại % Diện tích)</option>
+            <option value="iou">Chỉ số IoU (ảnh có Ground Truth)</option>
+            <option value="bf1">Chỉ số khớp biên Boundary F1</option>
+            <option value="leak_pct">Tỷ lệ tràn vùng Leakage (%)</option>
+            <option value="area_pct">Diện tích vùng (% toàn ảnh)</option>
+          </select>
+          <button id="btnSaveChart" class="btn btn-primary">Lưu Biểu đồ PNG</button>
+          <button id="btnExportCsv" class="btn btn-emerald">Xuất bảng CSV</button>
+        </div>
+
+        <div class="analytics-body">
+          <div class="chart-panel">
+            <p class="chart-note" id="chartNote">Chọn một kịch bản khảo sát phía trên để tự động vẽ biểu đồ và lập bảng số liệu chi tiết.</p>
+            <div class="chart-img-wrap">
+              <img id="imgChart" alt="Biểu đồ khảo sát" />
+            </div>
+          </div>
+
+          <div class="table-panel">
+            <div class="table-scroll">
+              <table id="surveyTable">
+                <thead>
+                  <tr>
+                    <th>Mốc khảo sát</th>
+                    <th>Cấu hình</th>
+                    <th>Diện tích (px)</th>
+                    <th>% Ảnh</th>
+                    <th>IoU</th>
+                    <th>Dice</th>
+                    <th>Boundary F1</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>Tràn vùng (%)</th>
+                    <th>Thời gian (ms)</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: GALLERY -->
+      <section id="tabGallery" class="tab-panel">
+        <div class="gallery-layout">
+          <div class="gallery-list-card">
+            <div class="gallery-list-head">Thư viện biểu đồ báo cáo (results/)</div>
+            <div class="gallery-items" id="galleryList"></div>
+          </div>
+          <div class="gallery-view-card">
+            <div class="stage-head">
+              <span id="galleryTitle">Chọn một biểu đồ ở cột bên trái</span>
+            </div>
+            <div class="gallery-img-wrap">
+              <img id="imgGallery" alt="Biểu đồ báo cáo" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="sweepModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>So sánh nhanh 4 mốc ngưỡng tương đồng (T = 12, 24, 38, 55)</h3>
+        <button id="btnCloseModal" class="btn btn-neutral btn-sm">Đóng</button>
+      </div>
+      <div class="modal-body">
+        <img id="imgSweepGrid" alt="Lưới so sánh 4 mốc ngưỡng" />
+      </div>
+      <div class="modal-foot">
+        <button id="btnSaveSweep" class="btn btn-emerald">Lưu ảnh so sánh (.png)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg"></div>
+  <script src="app.js"></script>
+</body>
+</html>

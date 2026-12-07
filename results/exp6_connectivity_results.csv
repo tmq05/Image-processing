@@ -1,0 +1,7 @@
+﻿scene,connectivity,threshold,iou,dice,boundary_f1,area,elapsed_ms
+noisy_gray,4,18.0,0.9802,0.99,1.0,11822,22.44
+noisy_gray,8,18.0,0.9874,0.9937,1.0,11911,30.0
+color_leakage,4,18.0,0.9826,0.9912,0.9985,10373,35.37
+color_leakage,8,18.0,0.9947,0.9973,0.9985,10501,36.26
+gradient_light,4,18.0,0.6309,0.7737,0.2905,12544,36.47
+gradient_light,8,18.0,0.643,0.7827,0.2697,12785,44.57

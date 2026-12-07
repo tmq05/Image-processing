@@ -1,0 +1,21 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Chạy Web Vision Studio",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/web_app.py",
+            "python": "C:\\Users\\trant\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Chạy Toàn Bộ Khảo Sát (experiments.py)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/experiments.py",
+            "python": "C:\\Users\\trant\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+            "console": "integratedTerminal"
+        }
+    ]
+}

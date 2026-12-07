@@ -1,0 +1,61 @@
+﻿scene,seed_type,method,threshold,iou,dice,boundary_f1,leakage_rate,elapsed_ms
+noisy_gray,Center,Raw (Dynamic),28.0,0.9062,0.9508,0.2659,0.0003,19.84
+noisy_gray,Center,Fixed Seed,28.0,0.9867,0.9933,1.0,0.0,17.71
+noisy_gray,Center,Dynamic Mean,28.0,0.993,0.9965,1.0,0.0032,17.98
+noisy_gray,Center,Drift-Limited,28.0,0.993,0.9965,1.0,0.0032,18.94
+noisy_gray,Off-Center,Raw (Dynamic),28.0,0.9077,0.9516,0.2557,0.0003,17.87
+noisy_gray,Off-Center,Fixed Seed,28.0,0.9906,0.9953,1.0,0.0001,17.87
+noisy_gray,Off-Center,Dynamic Mean,28.0,0.9945,0.9973,1.0,0.0022,18.73
+noisy_gray,Off-Center,Drift-Limited,28.0,0.9945,0.9973,1.0,0.0022,17.52
+noisy_gray,Near Edge,Raw (Dynamic),28.0,0.9062,0.9508,0.2535,0.0003,17.55
+noisy_gray,Near Edge,Fixed Seed,28.0,0.993,0.9965,0.9843,0.0054,19.85
+noisy_gray,Near Edge,Dynamic Mean,28.0,0.9942,0.9971,1.0,0.0032,18.47
+noisy_gray,Near Edge,Drift-Limited,28.0,0.9942,0.9971,1.0,0.0032,17.71
+noisy_gray,Noisy Pixel,Raw (Dynamic),28.0,0.0001,0.0002,0.0,0.0,0.37
+noisy_gray,Noisy Pixel,Fixed Seed,28.0,0.9942,0.9971,1.0,0.0012,17.86
+noisy_gray,Noisy Pixel,Dynamic Mean,28.0,0.9934,0.9967,1.0,0.0032,18.01
+noisy_gray,Noisy Pixel,Drift-Limited,28.0,0.9934,0.9967,1.0,0.0032,18.21
+noisy_gray,Multi-Seed,Raw (Dynamic),28.0,0.9063,0.9509,0.2608,0.0003,16.19
+noisy_gray,Multi-Seed,Fixed Seed,28.0,0.9939,0.9969,1.0,0.0003,17.81
+noisy_gray,Multi-Seed,Dynamic Mean,28.0,0.9944,0.9972,1.0,0.0021,20.26
+noisy_gray,Multi-Seed,Drift-Limited,28.0,0.9944,0.9972,1.0,0.0021,18.51
+color_leakage,Center,Raw (Dynamic),24.0,0.9947,0.9973,0.9865,0.0,33.34
+color_leakage,Center,Fixed Seed,24.0,0.9636,0.9815,0.9387,0.0,26.72
+color_leakage,Center,Dynamic Mean,24.0,0.9636,0.9815,0.9387,0.0,34.74
+color_leakage,Center,Drift-Limited,24.0,0.9636,0.9815,0.9387,0.0,35.27
+color_leakage,Left Bright,Raw (Dynamic),24.0,0.9946,0.9973,0.9806,0.0,33.17
+color_leakage,Left Bright,Fixed Seed,24.0,0.9636,0.9815,0.9387,0.0,26.42
+color_leakage,Left Bright,Dynamic Mean,24.0,0.9636,0.9815,0.9387,0.0,32.95
+color_leakage,Left Bright,Drift-Limited,24.0,0.9636,0.9815,0.9387,0.0,35.32
+color_leakage,Right Dark,Raw (Dynamic),24.0,0.9948,0.9974,0.9865,0.0,34.64
+color_leakage,Right Dark,Fixed Seed,24.0,0.9636,0.9815,0.9387,0.0,27.38
+color_leakage,Right Dark,Dynamic Mean,24.0,0.9636,0.9815,0.9387,0.0,35.25
+color_leakage,Right Dark,Drift-Limited,24.0,0.9636,0.9815,0.9387,0.0,35.55
+color_leakage,Near Boundary,Raw (Dynamic),24.0,0.9947,0.9973,0.9821,0.0,35.37
+color_leakage,Near Boundary,Fixed Seed,24.0,0.9636,0.9815,0.9387,0.0,25.64
+color_leakage,Near Boundary,Dynamic Mean,24.0,0.0009,0.0017,0.0,0.0,5.64
+color_leakage,Near Boundary,Drift-Limited,24.0,0.0009,0.0017,0.0,0.0,5.72
+color_leakage,Multi-Seed,Raw (Dynamic),24.0,0.9943,0.9972,0.9633,0.0,33.54
+color_leakage,Multi-Seed,Fixed Seed,24.0,0.9636,0.9815,0.9387,0.0,27.66
+color_leakage,Multi-Seed,Dynamic Mean,24.0,0.9636,0.9815,0.9387,0.0,33.24
+color_leakage,Multi-Seed,Drift-Limited,24.0,0.9636,0.9815,0.9387,0.0,34.98
+gradient_light,Center,Raw (Dynamic),28.0,0.873,0.9322,0.2512,0.0,57.11
+gradient_light,Center,Fixed Seed,28.0,0.9081,0.9518,0.5252,0.0,45.32
+gradient_light,Center,Dynamic Mean,28.0,0.9092,0.9524,0.5576,0.0,56.83
+gradient_light,Center,Drift-Limited,28.0,0.9092,0.9524,0.5576,0.0,59.92
+gradient_light,Bright Zone,Raw (Dynamic),28.0,0.8206,0.9014,0.2319,0.0,56.94
+gradient_light,Bright Zone,Fixed Seed,28.0,0.5083,0.674,0.4736,0.0,26.36
+gradient_light,Bright Zone,Dynamic Mean,28.0,0.9551,0.9771,0.7151,0.0,57.25
+gradient_light,Bright Zone,Drift-Limited,28.0,0.8729,0.9321,0.5977,0.0,56.02
+gradient_light,Dark Zone,Raw (Dynamic),28.0,0.8257,0.9045,0.2413,0.0,55.29
+gradient_light,Dark Zone,Fixed Seed,28.0,0.531,0.6936,0.4482,0.0,28.8
+gradient_light,Dark Zone,Dynamic Mean,28.0,0.8094,0.8947,0.5387,0.0,70.51
+gradient_light,Dark Zone,Drift-Limited,28.0,0.8094,0.8947,0.5387,0.0,60.87
+gradient_light,Near Edge,Raw (Dynamic),28.0,0.8447,0.9158,0.2993,0.0,58.04
+gradient_light,Near Edge,Fixed Seed,28.0,0.6848,0.8129,0.4865,0.0,36.08
+gradient_light,Near Edge,Dynamic Mean,28.0,0.9175,0.957,0.6063,0.0,56.57
+gradient_light,Near Edge,Drift-Limited,28.0,0.9175,0.957,0.6063,0.0,58.53
+gradient_light,Multi-Seed,Raw (Dynamic),28.0,0.8427,0.9147,0.2538,0.0,58.98
+gradient_light,Multi-Seed,Fixed Seed,28.0,0.9083,0.9519,0.4941,0.0,45.2
+gradient_light,Multi-Seed,Dynamic Mean,28.0,0.9719,0.9858,0.7313,0.0,60.7
+gradient_light,Multi-Seed,Drift-Limited,28.0,0.9719,0.9858,0.7313,0.0,70.83
